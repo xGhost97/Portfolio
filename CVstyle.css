@@ -599,6 +599,19 @@ body {
     }
 }
 
+/* Zones tactiles d'au moins 44 px */
+@media (max-width: 768px) {
+    .lang-switch {
+        gap: 0;
+        padding: 0 0.25rem;
+    }
+
+    .lang-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
 /* Responsive — Petits téléphones (≤480px) */
 @media (max-width: 480px) {
     body {

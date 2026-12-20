@@ -27,22 +27,23 @@ const translations = {
         'projects.title': 'Projects',
         'projects.subtitle': 'Discover my latest work',
         'projects.code': 'Source code',
-        'p3.title': 'Sophie Bluel Project',
-        'p3.date': 'May 14, 2023',
-        'p3.description': 'This project taught me DOM manipulation in JavaScript, user login and API calls.',
-        'p4.title': 'Kasa Project',
-        'p4.date': 'June 23, 2023',
-        'p4.description': 'Rental website built entirely with React: property listings, detailed pages with an image carousel and an About page.',
+        'training.title': 'Training',
+        'training.subtitle': 'Projects from my OpenClassrooms training, in 2023',
+        'p3.title': 'Sophie Bluel',
+        'p3.description': 'DOM manipulation, user login and API calls.',
+        'p4.title': 'Kasa',
+        'p4.description': 'Rental website: property listings and detailed pages with an image carousel.',
         'p5.title': 'Photographer website',
-        'p5.date': 'May 29, 2023',
-        'p5.description': 'A photographer\'s website presenting her photos and work.',
+        'p5.description': 'Photo gallery and portfolio of a photographer.',
         'p6.title': 'Solar System',
         'p6.date': 'January 4, 2026',
         'p6.description': 'Explore the solar system in 3D: orbit around the planets, search for one and discover its key facts.',
+        'p6.cta': 'Explore',
         'p7.title': 'Bomb Island',
         'p7.date': 'October 2026',
         'p7.description': '3D game playable in the browser: aim, charge and throw your bombs across the island.',
         'p7.note': '⏳ First load can take up to 1 minute: the free server is waking up.',
+        'p7.cta': 'Play',
         'p8.title': 'LocAntilles',
         'p8.date': 'October 10, 2025',
         'p8.description': 'Booking platform for activities in Martinique with local providers.',
@@ -54,11 +55,15 @@ const translations = {
         'p8.visit': 'Visit the website',
         'p9.date': 'October 2026',
         'p9.description': 'Cookie-free audience analytics for all my projects, including this portfolio: JavaScript SDK, real-time dashboard and offline access.',
-        'p9.note': 'Try the demo: click around a test shop and watch your actions live.',
+        'p9.note': 'Click around a test shop and watch your actions live.',
+        'p9.cta': 'Try the demo',
         'skills.title': 'Skills',
         'skills.subtitle': 'The technologies I use in my projects',
         'skills.learning': 'Currently learning',
-        'skills.badge': 'In progress',
+        'skills.front': 'Interface',
+        'skills.back': 'Server',
+        'skills.3d': '3D',
+        'skills.tools': 'Tools',
         'skills.certifications': 'See my certifications',
         'contact.title': 'Contact me',
         'contact.text': 'An opportunity, a project or a question?<br>Feel free to write to me directly.',
@@ -72,7 +77,9 @@ const translations = {
         'contact.error': '❌ Sending failed',
         'footer.rights': '&copy; Pierluigi SOPHIE - All rights reserved',
         'theme.toLight': 'Switch to light mode',
-        'theme.toDark': 'Switch to dark mode'
+        'theme.toDark': 'Switch to dark mode',
+        'menu.open': 'Open menu',
+        'menu.close': 'Close menu'
     },
     fr: {
         'hero.typed': [
@@ -83,7 +90,9 @@ const translations = {
         'contact.sent': '✅ Message envoyé !',
         'contact.error': '❌ Erreur d\'envoi',
         'theme.toLight': 'Passer en mode clair',
-        'theme.toDark': 'Passer en mode sombre'
+        'theme.toDark': 'Passer en mode sombre',
+        'menu.open': 'Ouvrir le menu',
+        'menu.close': 'Fermer le menu'
     }
 };
 
@@ -130,6 +139,7 @@ function setLanguage(lang) {
     });
 
     updateThemeButton();
+    updateMenuButton();
 
     // Relance l'effet de typing dans la nouvelle langue
     texts = t('hero.typed');
@@ -221,15 +231,57 @@ try {
 // ============================================
 // MENU MOBILE
 // ============================================
+function updateMenuButton() {
+    const menuBtn = document.getElementById('menuBtn');
+    const isOpen = document.getElementById('navLinks').classList.contains('active');
+    menuBtn.setAttribute('aria-expanded', isOpen);
+    menuBtn.setAttribute('aria-label', t(isOpen ? 'menu.close' : 'menu.open'));
+}
+
 function toggleMenu() {
-    const navLinks = document.getElementById('navLinks');
-    navLinks.classList.toggle('active');
+    document.getElementById('navLinks').classList.toggle('active');
+    updateMenuButton();
 }
 
 function closeMenu() {
-    const navLinks = document.getElementById('navLinks');
-    navLinks.classList.remove('active');
+    document.getElementById('navLinks').classList.remove('active');
+    updateMenuButton();
 }
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeMenu();
+});
+
+// ============================================
+// RUBRIQUE ACTIVE DANS LE MENU
+// ============================================
+const sectionLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')]
+    .map(link => ({ link, section: document.querySelector(link.getAttribute('href')) }));
+
+function updateActiveLink() {
+    // Dernière rubrique dont le haut a dépassé le tiers de l'écran
+    let current = sectionLinks[0];
+    sectionLinks.forEach(item => {
+        if (item.section.getBoundingClientRect().top <= window.innerHeight / 3) current = item;
+    });
+
+    // En bas de page, la dernière rubrique peut être trop courte pour atteindre ce repère
+    if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        current = sectionLinks[sectionLinks.length - 1];
+    }
+
+    sectionLinks.forEach(({ link }) => {
+        if (link === current.link) {
+            link.setAttribute('aria-current', 'location');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+    });
+}
+
+window.addEventListener('scroll', updateActiveLink, { passive: true });
+window.addEventListener('resize', updateActiveLink);
+updateActiveLink();
 
 // ============================================
 // SMOOTH SCROLL
@@ -392,7 +444,7 @@ const observer = new IntersectionObserver((entries) => {
     });
 }, observerOptions);
 
-document.querySelectorAll('.project-card, .skill-card').forEach(card => {
+document.querySelectorAll('.project-card').forEach(card => {
     card.style.opacity = '0';
     card.style.transform = 'translateY(30px)';
     card.style.transition = 'all 0.6s ease-out';
@@ -400,10 +452,7 @@ document.querySelectorAll('.project-card, .skill-card').forEach(card => {
 });
 
 window.addEventListener('resize', () => {
-    if (window.innerWidth > 768) {
-        const navLinks = document.getElementById('navLinks');
-        navLinks.classList.remove('active');
-    }
+    if (window.innerWidth > 768) closeMenu();
 });
 
 
