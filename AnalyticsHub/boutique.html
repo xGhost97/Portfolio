@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique de test</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/svg+xml" href="app/icons/icon.svg">
+    <link rel="stylesheet" href="boutique.css">
+</head>
+<body>
+    <header>
+        <a href="#/" class="name">La Boutique</a>
+        <nav aria-label="Pages de la boutique">
+            <a href="#/produits">Produits</a>
+            <a href="#/contact">Contact</a>
+            <a href="#/panier">Panier (<span id="nb-panier">0</span>)</a>
+        </nav>
+    </header>
+    <p class="warning" id="sans-cle" hidden>Ouvrez cette page depuis <a href="index.html">la démo d'Analytics Hub</a> pour que vos actions soient reçues.</p>
+    <main id="page" tabindex="-1"></main>
+    <!-- Le SDK d'Analytics Hub, celui qu'on ajoute à un vrai site -->
+    <script src="app/sdk.js"></script>
+    <script src="boutique.js"></script>
+</body>
+</html>

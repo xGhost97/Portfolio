@@ -1,0 +1,11 @@
+{
+  "name": "analytics-hub-demo",
+  "private": true,
+  "type": "module",
+  "description": "Construit la démo d'Analytics Hub qui tourne dans le navigateur.",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": {
+    "@sqlite.org/sqlite-wasm": "3.55.0-build1",
+    "esbuild": "^0.25.0"
+  }
+}

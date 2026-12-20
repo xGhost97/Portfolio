@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocAntilles, étude de cas - Pierluigi SOPHIE</title>
+    <meta name="description" content="Étude de cas de LocAntilles, plateforme de réservation d'activités en Martinique : besoin, choix techniques, difficultés résolues (surréservation, paiement Stripe, carte 3D) et résultat.">
+    <link rel="canonical" href="https://pierluigisophie.com/locantilles.html">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Aperçu lors des partages -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Pierluigi SOPHIE">
+    <meta property="og:title" content="LocAntilles, étude de cas">
+    <meta property="og:description" content="Comment j'ai conçu et mis en ligne une plateforme de réservation d'activités avec paiement.">
+    <meta property="og:url" content="https://pierluigisophie.com/locantilles.html">
+    <meta property="og:image" content="https://pierluigisophie.com/assets/locantilles/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon-transparent-large.svg">
+    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="portfolio.css">
+    <link rel="stylesheet" href="etude.css">
+    <!-- Applique le thème mémorisé avant l'affichage (évite un flash sombre/clair) -->
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+    </script>
+    <!-- Analytics Hub (mesure d'audience sans cookie) -->
+    <script defer src="https://analytics-hub-relay.onrender.com/sdk.js" data-key="pk_Zdnf1uo9Uw67kgqwPtscd4yy" data-endpoint="https://analytics-hub-relay.onrender.com/collect"></script>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo" aria-label="Pierluigi SOPHIE, accueil">PS.</a>
+            <a href="index.html#projets" class="study-back" data-i18n="nav.back">Tous les projets</a>
+            <div class="lang-switch" role="group" aria-label="Langue / Language">
+                <button type="button" class="lang-btn active" data-lang="fr" aria-pressed="true">FR</button>
+                <span class="lang-sep" aria-hidden="true">/</span>
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Passer en mode clair">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <main class="study">
+        <header class="study-header">
+            <h1>LocAntilles</h1>
+            <p class="study-lead" data-i18n="lead">Une plateforme pour réserver et payer en ligne des activités en Martinique, auprès de prestataires locaux. Je l'ai conçue, développée et mise en ligne.</p>
+            <dl class="study-facts">
+                <div>
+                    <dt data-i18n="facts.role">Rôle</dt>
+                    <dd data-i18n="facts.roleValue">Conception et développement full-stack</dd>
+                </div>
+                <div>
+                    <dt data-i18n="facts.state">État</dt>
+                    <dd data-i18n="facts.stateValue">En production</dd>
+                </div>
+                <div>
+                    <dt data-i18n="facts.stack">Technologies</dt>
+                    <dd>JavaScript, Node.js, Express, Prisma, PostgreSQL, Stripe, MapLibre</dd>
+                </div>
+            </dl>
+            <a href="https://locantilles.fr/" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="visit">Voir le site</a>
+        </header>
+
+        <figure class="study-figure">
+            <img src="assets/locantilles/carte.webp" alt="Carte 3D de la Martinique en vue satellite, avec le nombre d'activités par commune" data-i18n-alt="alt.map" width="1280" height="721">
+            <figcaption data-i18n="cap.map">La carte 3D regroupe les activités par commune.</figcaption>
+        </figure>
+
+        <section class="study-section">
+            <h2 data-i18n="problem.title">Le problème</h2>
+            <p data-i18n="problem.p1">Pour réserver une sortie en mer ou une randonnée, un visiteur doit trouver un prestataire, savoir s'il reste de la place à la bonne date, puis payer. LocAntilles réunit ces trois étapes sur un seul site.</p>
+            <p data-i18n="problem.p2">Le site doit aussi convenir aux prestataires. Ils n'ont pas tous la même façon de travailler : certains acceptent les réservations automatiquement, d'autres veulent valider chaque demande. Tous doivent recevoir leur argent sans gérer eux-mêmes le paiement.</p>
+        </section>
+
+        <div class="study-pair">
+            <figure class="study-figure">
+                <img src="assets/locantilles/catalogue.webp" alt="Catalogue des activités avec filtres par prix et durée" data-i18n-alt="alt.list" width="1280" height="720" loading="lazy" decoding="async">
+                <figcaption data-i18n="cap.list">Le catalogue, avec recherche et filtres.</figcaption>
+            </figure>
+            <figure class="study-figure">
+                <img src="assets/locantilles/reservation.webp" alt="Fenêtre de réservation avec calendrier, horaire et nombre de participants" data-i18n-alt="alt.booking" width="1280" height="800" loading="lazy" decoding="async">
+                <figcaption data-i18n="cap.booking">La réservation : le calendrier affiche les places restantes.</figcaption>
+            </figure>
+        </div>
+
+        <section class="study-section">
+            <h2 data-i18n="flow.title">Le parcours d'une réservation</h2>
+            <ol class="study-steps">
+                <li data-i18n="flow.s1">Le client choisit une date, un horaire et un nombre de participants. Le serveur vérifie les jours d'ouverture et les places restantes.</li>
+                <li data-i18n="flow.s2">La place est bloquée 10 minutes, le temps du paiement.</li>
+                <li data-i18n="flow.s3">Selon le choix du prestataire, la carte est débitée tout de suite, ou seulement autorisée jusqu'à ce qu'il accepte la demande, sous 48 heures.</li>
+                <li data-i18n="flow.s4">Le client reçoit par e-mail un billet avec un QR code. La commission est prélevée et le reste est versé au prestataire.</li>
+            </ol>
+        </section>
+
+        <section class="study-section">
+            <h2 data-i18n="choices.title">Les choix techniques</h2>
+            <dl class="study-choices">
+                <div>
+                    <dt data-i18n="choices.db">PostgreSQL et Prisma</dt>
+                    <dd data-i18n="choices.dbText">Réservations, places et paiements sont liés et doivent rester cohérents. Une base relationnelle avec transactions s'imposait. Prisma garde le schéma lisible et versionné avec le code.</dd>
+                </div>
+                <div>
+                    <dt data-i18n="choices.stripe">Stripe Connect</dt>
+                    <dd data-i18n="choices.stripeText">Chaque prestataire relie son propre compte Stripe. La répartition entre sa part et la commission se fait au moment du paiement, sans virement manuel.</dd>
+                </div>
+                <div>
+                    <dt data-i18n="choices.front">JavaScript sans framework</dt>
+                    <dd data-i18n="choices.frontText">L'interface est écrite en HTML, CSS et JavaScript, sans étape de compilation. Un seul serveur Express fournit l'API et les pages.</dd>
+                </div>
+                <div>
+                    <dt data-i18n="choices.seo">Pages générées par le serveur</dt>
+                    <dd data-i18n="choices.seoText">Les fiches d'activité et les catégories sont générées côté serveur, avec un sitemap à jour, pour être bien lues par les moteurs de recherche.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="study-section">
+            <h2 data-i18n="hard.title">Les difficultés</h2>
+
+            <h3 data-i18n="hard.h1">Ne jamais vendre deux fois la même place</h3>
+            <p data-i18n="hard.p1a">Deux clients peuvent réserver la dernière place au même instant. Si le serveur lit les places libres pour l'un et pour l'autre avant d'enregistrer, les deux passent.</p>
+            <p data-i18n="hard.p1b">Le contrôle se fait donc dans une transaction qui verrouille l'activité : la seconde demande attend la fin de la première. Les places prises sont recalculées à partir des réservations du jour, plutôt que stockées dans un compteur qui pourrait se décaler.</p>
+
+            <h3 data-i18n="hard.h2">Un paiement, trois façons de le confirmer</h3>
+            <p data-i18n="hard.p2a">Un paiement peut être confirmé par le navigateur du client, par une notification de Stripe, ou par la tâche qui libère les places non payées. Les trois peuvent arriver en même temps, et le client peut fermer son onglet juste après avoir payé.</p>
+            <p data-i18n="hard.p2b">J'ai retenu une règle : c'est l'état du paiement chez Stripe qui décide, pas l'âge de la réservation. Chaque changement de statut est conditionnel, donc un seul des trois chemins aboutit et envoie le billet :</p>
+            <pre class="study-code" tabindex="0"><code>const { count } = await prisma.reservation.updateMany({
+  where: { id, statut: 'EN_ATTENTE' },
+  data:  { statut: 'CONFIRMEE' },
+});
+if (count === 1) await envoyerBillet(reservation);</code></pre>
+            <p data-i18n="hard.p2c">Si un paiement arrive malgré tout sur une réservation annulée, le client est remboursé automatiquement, une seule fois.</p>
+
+            <h3 data-i18n="hard.h3">Des notifications Stripe refusées</h3>
+            <p data-i18n="hard.p3">Stripe signe ses notifications, et la signature porte sur le contenu brut de la requête. Or deux traitements du serveur, la lecture du JSON et le nettoyage des données, modifiaient ce contenu avant la vérification. J'ai isolé cette route pour que le contenu y arrive intact.</p>
+
+            <h3 data-i18n="hard.h4">Une carte 3D sous une politique de sécurité stricte</h3>
+            <p data-i18n="hard.p4">La politique de sécurité du site bloquait le chargement de la bibliothèque de cartes depuis un service externe. Plutôt que d'assouplir les règles, j'héberge la bibliothèque avec le site et je ne la charge qu'à l'ouverture de la carte.</p>
+        </section>
+
+        <section class="study-section">
+            <h2 data-i18n="result.title">Le résultat</h2>
+            <p data-i18n="result.p1">LocAntilles est en ligne, avec une vingtaine d'activités : sorties en bateau, plongée, randonnée, quad, visites. Le site couvre tout le parcours, de la recherche au billet.</p>
+            <p data-i18n="result.p2">Les prestataires gèrent leurs activités, leurs créneaux et leurs réservations depuis leur espace. Un espace d'administration permet de suivre l'ensemble.</p>
+        </section>
+
+        <div class="study-pair study-pair-mobile">
+            <figure class="study-figure">
+                <img src="assets/locantilles/fiche.webp" alt="Fiche d'une excursion avec photo, prix, durée et description" data-i18n-alt="alt.page" width="1280" height="720" loading="lazy" decoding="async">
+                <figcaption data-i18n="cap.page">Une fiche d'activité, générée par le serveur.</figcaption>
+            </figure>
+            <figure class="study-figure">
+                <img src="assets/locantilles/mobile.webp" alt="Page d'accueil de LocAntilles sur téléphone" data-i18n-alt="alt.mobile" width="600" height="1298" loading="lazy" decoding="async">
+                <figcaption data-i18n="cap.mobile">L'accueil sur téléphone.</figcaption>
+            </figure>
+        </div>
+
+        <div class="study-end">
+            <a href="https://locantilles.fr/" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="visit">Voir le site</a>
+            <a href="index.html#contact" class="btn btn-outline" data-i18n="contact">Me contacter</a>
+        </div>
+    </main>
+
+    <footer>
+        <p data-i18n="rights">© Pierluigi SOPHIE - Tous droits réservés</p>
+    </footer>
+
+    <script src="etude.js"></script>
+</body>
+</html>

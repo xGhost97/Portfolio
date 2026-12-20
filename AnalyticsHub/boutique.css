@@ -1,0 +1,39 @@
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: #fff; color: #1c1917; font: 15px/1.5 system-ui, sans-serif; }
+a { color: #9a3412; }
+:focus-visible { outline: 2px solid #9a3412; outline-offset: 2px; }
+#page:focus { outline: none; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 8px 16px; background: #1c1917; }
+header a { padding: 8px 0; color: #fff; text-decoration: none; }
+header a:hover, header a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+header nav { display: flex; gap: 14px; margin-left: auto; font-size: 14px; }
+.name { font-weight: 700; }
+.warning { padding: 12px 16px; background: #fef3c7; }
+
+#page { display: grid; gap: 16px; max-width: 720px; margin: 0 auto; padding: 20px 16px 32px; }
+h1 { font-size: 22px; line-height: 1.25; text-wrap: balance; }
+h2 { font-size: 16px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.btn { min-height: 42px; padding: 8px 16px; border: 1px solid #a8a29e; border-radius: 6px; background: #fff; color: #1c1917; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #f5f5f4; }
+.btn.main { border-color: #9a3412; background: #9a3412; color: #fff; }
+.btn.main:hover { background: #7c2d12; }
+
+.products { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+.product { display: grid; align-content: start; gap: 6px; }
+.photo { display: grid; place-items: center; height: 120px; border-radius: 8px; background: #ffedd5; font-size: 52px; text-decoration: none; }
+.photo.large { height: 180px; font-size: 84px; }
+.product:nth-child(2) .photo, .photo.sacs { background: #e0f2fe; }
+
+.lines { padding: 0; list-style: none; }
+.lines li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e7e5e4; }
+.lines li:last-child { border: 0; font-weight: 700; }
+
+form { display: grid; gap: 12px; max-width: 420px; }
+label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
+input, textarea { width: 100%; padding: 9px 10px; border: 1px solid #78716c; border-radius: 6px; font: inherit; }
+.hint { color: #57534e; font-size: 14px; }
+.ok { padding: 10px 12px; border-radius: 6px; background: #dcfce7; color: #14532d; }

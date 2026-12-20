@@ -1,3 +1,12 @@
+/* Inter, hébergée sur le site (aucun appel à Google Fonts) */
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url('assets/fonts/inter-latin.woff2') format('woff2');
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -75,6 +84,40 @@ body {
     flex-shrink: 0;
     stroke: var(--primary);
     transition: stroke 0.3s ease;
+}
+
+/* Retour au portfolio (en haut à gauche) */
+.cv-back-btn {
+    position: fixed;
+    top: 1.5rem;
+    left: 1.5rem;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 48px;
+    padding: 0 1.1rem;
+    background: var(--bg);
+    color: var(--text);
+    border: 2px solid var(--primary);
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+}
+
+.cv-back-btn:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.cv-link {
+    display: inline-block;
+    margin-top: 0.6rem;
+    color: #4f46e5;
+    font-size: 0.9rem;
+    font-weight: 600;
 }
 
 /* Sélecteur de langue FR / EN (à gauche du bouton de téléchargement) */
@@ -459,10 +502,38 @@ body {
     line-height: 1.6;
 }
 
+/* Sous 1240px, les boutons flotteraient au-dessus du CV : ils passent dans une barre en haut de page */
+@media (max-width: 1240px) {
+    body {
+        padding-top: 5.5rem;
+    }
+
+    .cv-back-btn,
+    .lang-switch,
+    .cv-download-btn {
+        position: absolute;
+        top: 1.25rem;
+    }
+}
+
 /* Responsive — Mobile (≤768px) */
 @media (max-width: 768px) {
     body {
-        padding: 0.5rem;
+        padding: 4.5rem 0.5rem 0.5rem;
+    }
+
+    .cv-back-btn,
+    .lang-switch {
+        top: 1rem;
+        height: 42px;
+    }
+
+    .cv-back-btn {
+        left: 1rem;
+    }
+
+    .lang-switch {
+        right: calc(1rem + 42px + 0.6rem);
     }
 
     .cv-header {
@@ -531,7 +602,7 @@ body {
 /* Responsive — Petits téléphones (≤480px) */
 @media (max-width: 480px) {
     body {
-        padding: 0;
+        padding: 4.5rem 0 0;
     }
 
     .cv-container {
@@ -576,6 +647,8 @@ body {
 
 @media print {
     .cv-download-btn,
+    .cv-back-btn,
+    .cv-link,
     .lang-switch {
         display: none;
     }
@@ -586,6 +659,7 @@ body {
     }
 
     .cv-container {
+        max-width: none; /* toute la largeur de la feuille */
         box-shadow: none;
         border-radius: 0;
     }

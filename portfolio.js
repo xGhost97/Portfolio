@@ -5,23 +5,25 @@
 // Seul l'anglais est défini ici, clé par clé (attributs data-i18n*).
 const translations = {
     en: {
-        'meta.title': 'Pierluigi SOPHIE - Web Developer',
+        'meta.title': 'Pierluigi SOPHIE - Full-Stack Web Developer',
         'nav.home': 'Home',
         'nav.projects': 'Projects',
         'nav.skills': 'Skills',
         'nav.cv': 'Résumé',
         'nav.contact': 'Contact',
-        'hero.subtitle': 'Front-end Developer',
+        'hero.subtitle': 'Full-stack web developer',
+        'hero.lead': 'I designed and launched LocAntilles, an activity booking platform with online payment.',
         'hero.ctaProjects': 'See my projects',
         'hero.ctaCv': 'See my résumé',
         'hero.ctaContact': 'Contact me',
         'hero.typed': [
-            'I build modern, responsive websites',
-            'Passionate about the web and design',
-            'Always ready for new challenges'
+            'Web apps, from database to interface',
+            'Online payments with Stripe',
+            '3D games and scenes in the browser'
         ],
         'about.title': 'About',
-        'about.text': 'Web developer, I design and build modern, high-performance websites tailored to users’ needs. Committed to code quality, user experience and best practices, I focus on creating reliable, intuitive and scalable web solutions.',
+        'about.text1': 'I build complete web applications, from the database to the interface. My main project, LocAntilles, lets visitors book activities in Martinique. I developed its API, Stripe payments with commission and payouts to providers, the provider dashboard and a 3D map of the island.',
+        'about.text2': 'I also create 3D games and scenes with Three.js, as well as my own tools, such as Analytics Hub, which measures traffic on my websites without cookies.',
         'projects.title': 'Projects',
         'projects.subtitle': 'Discover my latest work',
         'projects.code': 'Source code',
@@ -43,11 +45,21 @@ const translations = {
         'p7.note': '⏳ First load can take up to 1 minute: the free server is waking up.',
         'p8.title': 'LocAntilles',
         'p8.date': 'October 10, 2025',
-        'p8.description': 'Platform to book activities, stays and services in Martinique with local providers.',
+        'p8.description': 'Booking platform for activities in Martinique with local providers.',
+        'p8.badge': 'Live',
+        'p8.point1': 'Online payments with Stripe, including commission and payouts to providers',
+        'p8.point2': 'Provider dashboard to manage activities, time slots and bookings',
+        'p8.point3': 'Interactive 3D map of Martinique',
+        'p8.study': 'Read the case study',
+        'p8.visit': 'Visit the website',
+        'p9.date': 'October 2026',
+        'p9.description': 'Cookie-free audience analytics for all my projects, including this portfolio: JavaScript SDK, real-time dashboard and offline access.',
+        'p9.note': 'Try the demo: click around a test shop and watch your actions live.',
         'skills.title': 'Skills',
-        'skills.subtitle': 'The technologies I work with',
+        'skills.subtitle': 'The technologies I use in my projects',
         'skills.learning': 'Currently learning',
         'skills.badge': 'In progress',
+        'skills.certifications': 'See my certifications',
         'contact.title': 'Contact me',
         'contact.text': 'An opportunity, a project or a question?<br>Feel free to write to me directly.',
         'contact.email': 'Your email',
@@ -64,9 +76,9 @@ const translations = {
     },
     fr: {
         'hero.typed': [
-            'Je crée des sites web modernes et réactifs',
-            'Passionné par le web et le design',
-            'Je suis toujours prêt pour de nouveaux défis'
+            'Applications web, de la base de données à l\'interface',
+            'Paiement en ligne avec Stripe',
+            'Jeux et scènes 3D dans le navigateur'
         ],
         'contact.sent': '✅ Message envoyé !',
         'contact.error': '❌ Erreur d\'envoi',

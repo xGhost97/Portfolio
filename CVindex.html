@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV - Pierluigi SOPHIE</title>
-    <meta name="description" content="CV de Pierluigi SOPHIE, développeur web : expérience, compétences (JavaScript, React, Node.js, Three.js), formation et projets. Disponible en PDF en français et en anglais.">
+    <meta name="description" content="CV de Pierluigi SOPHIE, développeur web full-stack : expérience, compétences (JavaScript, React, Node.js, Three.js), formation et projets. Disponible en PDF en français et en anglais.">
     <link rel="canonical" href="https://pierluigisophie.com/CVindex.html">
 
     <!-- Aperçu lors des partages -->
     <meta property="og:type" content="profile">
     <meta property="og:site_name" content="Pierluigi SOPHIE">
-    <meta property="og:title" content="CV - Pierluigi SOPHIE, développeur web">
+    <meta property="og:title" content="CV - Pierluigi SOPHIE, développeur web full-stack">
     <meta property="og:description" content="Expérience, compétences, formation et projets. CV téléchargeable en PDF (FR / EN).">
     <meta property="og:url" content="https://pierluigisophie.com/CVindex.html">
     <meta property="og:image" content="https://pierluigisophie.com/assets/og-image.jpg">
@@ -19,12 +19,21 @@
     <meta property="og:locale" content="fr_FR">
     <meta name="twitter:card" content="summary_large_image">
 
+    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="CVstyle.css">
     <link rel="icon" type="image/svg+xml" href="./assets/favicon-transparent-large.svg">
     <!-- Analytics Hub (mesure d'audience sans cookie) -->
     <script defer src="https://analytics-hub-relay.onrender.com/sdk.js" data-key="pk_Zdnf1uo9Uw67kgqwPtscd4yy" data-endpoint="https://analytics-hub-relay.onrender.com/collect"></script>
 </head>
 <body>
+    <!-- Retour au portfolio -->
+    <a href="index.html" class="cv-back-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        <span data-i18n="cv.back">Portfolio</span>
+    </a>
+
     <!-- Bouton télécharger CV -->
     <a href="./assets/CV_Pierluigi_SOPHIE.pdf" download class="cv-download-btn" title="Télécharger le CV en PDF" data-i18n-title="cv.download" data-i18n-href="cv.pdf">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -51,7 +60,7 @@
                     </div>
                     <div class="header-text">
                         <h1>Pierluigi SOPHIE</h1>
-                        <div class="subtitle" data-i18n="cv.subtitle">Développeur Front-End</div>
+                        <div class="subtitle" data-i18n="cv.subtitle">Développeur Web Full-Stack</div>
                     </div>
                 </div>
                 
@@ -102,7 +111,6 @@
                         <div class="tech-item">CSS3</div>
                         <div class="tech-item">JavaScript</div>
                         <div class="tech-item">React</div>
-                        <div class="tech-item">Vue.js</div>
                         <div class="tech-item">Node.js</div>
                         <div class="tech-item">Express.js</div>
                         <div class="tech-item">MongoDB</div>
@@ -179,7 +187,7 @@
                         <div class="timeline-description">
                             <ul>
                                 <li data-i18n="cv.exp2a">Création de sites web responsive avec HTML/CSS/JavaScript</li>
-                                <li data-i18n="cv.exp2b">Utilisation de frameworks modernes (React, Vue.js)</li>
+                                <li data-i18n="cv.exp2b">Création d'interfaces avec React</li>
                                 <li data-i18n="cv.exp2c">Gestion de versions avec Git et GitHub</li>
                             </ul>
                         </div>
@@ -197,6 +205,7 @@
                         <div class="timeline-description" data-i18n="cv.eduText">
                             Formation intensive en développement web full-stack couvrant HTML, CSS, JavaScript, React, Node.js, et MongoDB.
                         </div>
+                        <a href="gallerie.html" class="cv-link" data-i18n="cv.certifications">Voir mes certifications</a>
                     </div>
                 </div>
 

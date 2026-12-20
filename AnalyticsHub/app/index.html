@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Analytics Hub (démo)</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./app.css?v=48d7a94a" />
+    <script>
+// Applique le thème et la densité avant le premier rendu (évite le flash de thème).
+(function () {
+  try {
+    var t = localStorage.getItem('ah.theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    var d = localStorage.getItem('ah.density');
+    if (d === 'compact') document.documentElement.setAttribute('data-density', 'compact');
+  } catch (e) {
+    /* stockage indisponible */
+  }
+})();
+
+    </script>
+    <script defer src="./app.js?v=48d7a94a"></script>
+  </head>
+  <body>
+    <div id="app" aria-live="polite">
+      <div class="boot">
+        <div class="boot-logo" aria-hidden="true"></div>
+        <p>Création de 60 jours de visites fictives…</p>
+      </div>
+    </div>
+    <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+    <noscript>Analytics Hub nécessite JavaScript.</noscript>
+  </body>
+</html>

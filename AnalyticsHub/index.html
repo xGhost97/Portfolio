@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Hub, démo - Pierluigi SOPHIE</title>
+    <meta name="description" content="Démo d'Analytics Hub, outil de statistiques pour sites et jeux : parcourez une boutique de test et suivez vos clics en direct dans le tableau de bord.">
+    <link rel="canonical" href="https://pierluigisophie.com/AnalyticsHub/index.html">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon-transparent-large.svg">
+    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="demo.css">
+    <!-- Applique le thème mémorisé avant l'affichage -->
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+    </script>
+</head>
+<body>
+    <header class="bar">
+        <a class="back" href="../index.html#projets"><span aria-hidden="true">←</span> <span data-i18n="back">Portfolio</span></a>
+        <h1>Analytics Hub <span class="tag" data-i18n="tag">Démo</span></h1>
+        <p class="note" data-i18n="note">Visites fictives. Rien n'est envoyé : tout reste dans votre navigateur.</p>
+        <button type="button" class="shop-toggle" id="shop-toggle" aria-controls="shop" aria-expanded="true" data-i18n="shop.close">Masquer la boutique</button>
+        <button type="button" class="lang" id="lang"></button>
+    </header>
+
+    <!-- Petits écrans : un seul des deux côtés est visible à la fois -->
+    <div class="tabs" role="group" data-i18n-label="tabs" aria-label="Affichage">
+        <button type="button" data-view="app" aria-pressed="true" data-i18n="tab.app">Tableau de bord</button>
+        <button type="button" data-view="shop" aria-pressed="false"><span data-i18n="tab.shop">Boutique de test</span></button>
+    </div>
+
+    <main data-view="app">
+        <iframe id="app-frame" src="app/index.html" title="Tableau de bord Analytics Hub"></iframe>
+
+        <section id="shop" aria-labelledby="shop-title">
+            <div class="shop-head">
+                <h2 id="shop-title" data-i18n="shop.title">Boutique de test</h2>
+                <p data-i18n="shop.intro">Parcourez-la et cliquez : chaque action arrive en direct dans le tableau de bord.</p>
+            </div>
+            <iframe id="shop-frame" title="Boutique de test"></iframe>
+            <div class="feed">
+                <div class="feed-head">
+                    <h3 data-i18n="feed.title">Reçu par Analytics Hub</h3>
+                    <button type="button" id="live" disabled data-i18n="feed.live">Voir en direct</button>
+                </div>
+                <ol id="feed" aria-live="polite"></ol>
+                <p class="feed-empty" id="feed-empty" data-i18n="feed.loading">Préparation du tableau de bord…</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="failure" id="failure" role="alert" hidden>
+        <p data-i18n="failure">La démo n'a pas pu démarrer dans ce navigateur. Essayez avec une version récente de Chrome, Edge, Firefox ou Safari.</p>
+        <a href="../index.html#projets" data-i18n="failure.back">Revenir aux projets</a>
+    </div>
+
+    <script src="demo.js"></script>
+</body>
+</html>
